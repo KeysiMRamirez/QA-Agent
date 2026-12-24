@@ -1,0 +1,28 @@
+# Dependencias y resultados temporales
+node_modules/
+playwright-report/
+test-results/
+
+# Credenciales, sesiones y datos de cada persona
+.env
+.perfil-navegador/
+web/.datos/
+.claude/settings.local.json
+
+# Información de tu proyecto. No la publiques: para compartirla con tu equipo
+# en un repositorio privado, quita de aquí lo que necesiten.
+config/qa.config.json
+conocimiento/*
+!conocimiento/*.ejemplo.md
+casos/*
+!casos/.gitkeep
+ejecuciones/*
+!ejecuciones/.gitkeep
+plantillas/*
+!plantillas/LEEME.md
+postman/*
+!postman/.gitkeep
+sql/*
+!sql/.gitkeep
+tests/*
+!tests/soporte/
