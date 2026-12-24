@@ -1,98 +1,98 @@
-# Agente de QA
+# QA Agent
 
-Una web app local donde un agente de Claude te ayuda a probar un portal web de principio a fin: lee la historia en Jira, pregunta lo que no está claro, diseña los casos, los registra en TestRail, los ejecuta en el navegador y genera el documento de evidencias. Tú decides qué se prueba y apruebas cada etapa importante.
+A local web app where a Claude agent helps you test a web portal from start to finish. It reads the Jira story, asks about anything unclear, designs the test cases, logs them in TestRail, runs them in the browser, and generates the evidence document. You decide what gets tested and approve every key step.
 
-![Pantalla de inicio con las historias en cuatro columnas](docs/inicio.png)
+![Home screen with stories sorted into four columns](docs/inicio.png)
 
-> Las capturas muestran una tienda ficticia. Este repositorio no incluye datos de ninguna empresa.
+> The screenshots show a fictional online store. This repository contains no company data. The app interface and the agent's messages are currently in Spanish.
 
-## Qué hace
+## What it does
 
-1. **Entiende la historia.** La lee en Jira, la compara con tus reglas de negocio y te pregunta lo que falte.
-2. **Diseña los casos.** Los agrupa por feature y avisa si alguno se parece a uno que ya existe, para no duplicarlo.
-3. **Espera tu aprobación.** Puedes corregir o quitar casos antes de que registre algo en TestRail.
-4. **Los registra y ejecuta.** Prueba en el navegador, guarda capturas y carga cada resultado en el test run.
-5. **Genera el documento.** Cuando apruebas los resultados, llena tu plantilla de Word. Lo ves en la app y lo descargas en PDF.
+1. **Understands the story.** It reads the story in Jira, compares it with your business rules, and asks you about anything missing.
+2. **Designs the test cases.** It groups them by feature and warns you when one looks like an existing case, so you don't end up with duplicates.
+3. **Waits for your approval.** You can edit or remove cases before anything is logged in TestRail.
+4. **Logs and runs them.** It tests in the browser, takes screenshots, and records each result in the test run.
+5. **Generates the document.** Once you approve the results, it fills in your Word template. You can preview it in the app and download it as a PDF.
 
-![Ventana del agente con la conversación y los casos por revisar](docs/chat.png)
+![Agent window with the conversation and the cases to review](docs/chat.png)
 
-También puedes volver a correr un caso, un feature completo o solo los que fallaron. Cada caso conserva sus corridas anteriores.
+You can also rerun a single case, a whole feature, or only the cases that failed. Each case keeps its previous runs.
 
-![Detalle de un caso ejecutado, con sus datos, captura y pasos](docs/caso.png)
+![Details of an executed case, with its data, screenshot, and steps](docs/caso.png)
 
-## Requisitos
+## Requirements
 
-- Windows con Microsoft Edge
-- Node.js 20.12 o superior
-- Un plan de Claude que incluya Claude Code, o una clave de API de Anthropic
-- Una cuenta de TestRail
-- Opcional: Jira Cloud, una base de datos Oracle o SQL Server, Postman CLI y Microsoft Word, para un PDF más fiel (sin él se usa Edge)
+- Windows with Microsoft Edge
+- Node.js 20.12 or later
+- A Claude plan that includes Claude Code, or an Anthropic API key
+- A TestRail account
+- Optional: Jira Cloud, an Oracle or SQL Server database, Postman CLI, and Microsoft Word for more accurate PDFs (Edge is used if Word isn't installed)
 
-En macOS o Linux la app no se ha probado. Si tienes Edge, puedes intentarlo con `npm ci`, `npm run entrar` y `npm run app`.
+The app has not been tested on macOS or Linux. If you have Edge installed, you can try `npm ci`, `npm run entrar` (sign in), and `npm run app`.
 
-## Instalación
+## Installation
 
-1. Descarga o clona el repositorio.
-2. Haz doble clic en `Iniciar.cmd`. La primera vez instala las dependencias, crea tu archivo `.env` y te pide entrar con tu cuenta de Claude.
-3. Se abre `http://localhost:4173`. Deja abierta la ventana negra mientras trabajas.
+1. Download or clone the repository.
+2. Double-click `Iniciar.cmd`. The first time, it installs the dependencies, creates your `.env` file, and asks you to sign in with your Claude account.
+3. The app opens at `http://localhost:4173`. Keep the terminal window open while you work.
 
-## Configuración
+## Configuration
 
-En la sección **Configuración** de la app:
+Open the settings screen, the last item in the app menu:
 
-| Sección | Qué completar |
+| Section | What to fill in |
 |---|---|
-| Portal | Nombre, dirección y ambiente de prueba. Nunca producción |
-| Jira | Dirección (`https://tu-empresa.atlassian.net`), clave del proyecto y estados en los que una historia está lista para probar, escritos igual que en tu Jira |
-| TestRail | Dirección, nombre y número del proyecto |
-| Base de datos | Servidores permitidos |
+| Portal | Name, URL, and test environment. Never production |
+| Jira | URL (`https://your-company.atlassian.net`), project key, and the statuses that mean a story is ready to test, spelled exactly as in your Jira |
+| TestRail | URL, project name, and project number |
+| Database | Allowed servers |
 
-Los usuarios y claves van solo en `.env`:
+Usernames and passwords go only in `.env`:
 
-| Variable | Para qué |
+| Variable | Purpose |
 |---|---|
-| `JIRA_USER`, `JIRA_TOKEN` | Tu correo y un [token de Atlassian](https://id.atlassian.com/manage-profile/security/api-tokens) |
-| `DB_ORACLE_USER`, `DB_ORACLE_PASSWORD`, `DB_ORACLE_CONEXION` | Un usuario de base de datos con permisos de solo lectura |
-| `TESTRAIL_USER`, `TESTRAIL_API_KEY` | Solo si usas la API de TestRail |
-| `ANTHROPIC_API_KEY` | Opcional. Si la dejas vacía, se usa tu cuenta de Claude |
+| `JIRA_USER`, `JIRA_TOKEN` | Your email and an [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens) |
+| `DB_ORACLE_USER`, `DB_ORACLE_PASSWORD`, `DB_ORACLE_CONEXION` | A read-only database user and its connection string |
+| `TESTRAIL_USER`, `TESTRAIL_API_KEY` | Only needed if you use the TestRail API |
+| `ANTHROPIC_API_KEY` | Optional. If empty, your Claude account is used |
 
-En TestRail, el agente trabaja por defecto en el navegador, como lo haría una persona. Para usar la API, cambia `testrail.modo` a `api` en `config/qa.config.json`.
+By default, the agent works in TestRail through the browser, as a person would. To use the API instead, set `testrail.modo` to `api` in `config/qa.config.json`.
 
-### Adáptalo a tu proyecto
+### Adapt it to your project
 
-- **Reglas de negocio:** reemplaza el ejemplo de `conocimiento/reglas-negocio.md`. El agente agrega ahí tus respuestas.
-- **Categorías:** cambia los módulos y tipos de cliente con **Casos > Editar categorías**.
-- **Plantillas:** agrega tu Word en **Documentos**. Las marcas disponibles están en [`plantillas/LEEME.md`](plantillas/LEEME.md).
-- **Logo y colores:** reemplaza `web/logo.png` y edita las variables al inicio de `web/estilo.css`.
-- **Comportamiento del agente:** sus instrucciones están en `.claude/agents/qa.md`.
+- **Business rules:** replace the example in `conocimiento/reglas-negocio.md`, which is created the first time you start the app. The agent adds your answers there.
+- **Categories:** edit the portal modules and customer types from the test cases screen.
+- **Templates:** add your Word template from the documents screen. The available placeholders are listed in [`plantillas/LEEME.md`](plantillas/LEEME.md).
+- **Logo and colors:** replace `web/logo.png` and edit the variables at the top of `web/estilo.css`.
+- **Agent behavior:** its instructions are in `.claude/agents/qa.md`.
 
-![Reglas de negocio agrupadas por tema](docs/reglas.png)
+![Business rules grouped by topic](docs/reglas.png)
 
-## Seguridad
+## Security
 
-- La app solo acepta conexiones desde tu propio equipo.
-- El agente solo navega en los servidores que permites y en TestRail. Un enlace del portal, o el código de una prueba, podría llevar a otro sitio.
-- La base de datos solo admite `SELECT`, y los datos personales se muestran enmascarados. Es una segunda barrera: la principal es un usuario sin permisos de escritura.
-- El agente no puede leer `.env`, y la app solo consulta Jira: no cambia nada.
-- Un caso no se puede marcar como Passed o Failed sin evidencia.
-- El texto que lee el agente (historias, reglas, pantallas y resultados) se envía a Claude. Confirma que tu empresa lo permite antes de usarlo con información interna.
+- The app only accepts connections from your own computer.
+- The agent's navigation is limited to TestRail and the servers you allow. A link on the portal, or the code in a test, could still lead to another site.
+- Database access only allows `SELECT`, and personal data is masked. This is a second line of defense: the main one is a database user without write permissions.
+- The agent cannot read `.env`, and the app only reads from Jira. It never changes anything there.
+- A case cannot be marked as Passed or Failed without evidence.
+- The text the agent reads (stories, rules, screens, and results) is sent to Claude. Make sure your company allows this before using it with internal information.
 
-### Qué no se sube a Git
+### What stays out of Git
 
-El `.gitignore` excluye `.env`, las sesiones, las conversaciones, la configuración, las reglas, los casos, los resultados y las plantillas. Para compartirlos con tu equipo, usa un repositorio privado y quita del `.gitignore` solo lo que necesiten. Nunca quites `.env`, `.perfil-navegador` ni `web/.datos`.
+`.gitignore` excludes `.env`, sessions, conversations, settings, business rules, test cases, results, and templates. To share them with your team, use a private repository and remove only the entries you need from `.gitignore`. Never remove `.env`, `.perfil-navegador`, or `web/.datos`.
 
-## Estructura
+## Project structure
 
-| Carpeta | Contenido |
+| Folder | Contents |
 |---|---|
-| `web/` | La app: servidor, conexión con el agente e interfaz |
-| `scripts/` | Comandos que usa el agente: casos, ejecución, Jira, TestRail, base de datos y documentos |
-| `.claude/` | Instrucciones del agente y permisos |
-| `config/`, `conocimiento/` | Configuración y reglas de negocio, con sus ejemplos |
-| `casos/`, `ejecuciones/`, `sql/`, `tests/`, `postman/`, `plantillas/` | Tu trabajo. Empiezan vacías y no se suben a Git |
+| `web/` | The app: server, agent connection, and interface |
+| `scripts/` | Commands the agent uses for test cases, runs, Jira, TestRail, databases, and documents |
+| `.claude/` | Agent instructions and permissions |
+| `config/`, `conocimiento/` | Settings and business rules, with examples |
+| `casos/`, `ejecuciones/`, `sql/`, `tests/`, `postman/`, `plantillas/` | Your work: test cases, runs, queries, automated tests, API collections, and templates. Not uploaded to Git |
 
-Construido con [Claude Agent SDK](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk), [Playwright](https://playwright.dev) y JavaScript, sin framework de interfaz.
+Built with the [Claude Agent SDK](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk), [Playwright](https://playwright.dev), and plain JavaScript, with no UI framework.
 
-## Componentes de terceros
+## Third-party components
 
-La fuente Source Sans 3 y docx-preview conservan sus licencias en `web/fuentes/LICENCIA.txt` y `scripts/lib/LICENCIA-docx-preview.txt`. Este proyecto no está afiliado a Anthropic, Atlassian ni TestRail.
+The Source Sans 3 font and docx-preview keep their own licenses, in `web/fuentes/LICENCIA.txt` and `scripts/lib/LICENCIA-docx-preview.txt`. This project is not affiliated with Anthropic, Atlassian, or TestRail.
