@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de QA</title>
+<link rel="preload" href="/fuentes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<aside>
+  <button class="marca" id="inicio"><img id="logo" alt="Logo" hidden><strong>Agente de QA</strong><span id="subtitulo"></span></button>
+  <nav aria-label="Secciones" id="nav"></nav>
+  <button id="perfil"></button>
+</aside>
+<main>
+  <div id="vista"></div>
+</main>
+<div id="fondo" hidden></div>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="tituloPanel" hidden></section>
+<button id="abrirAgente"></button>
+<div class="avisos"><div id="alerta" role="status" aria-live="polite"></div><div id="aviso" role="status" aria-live="polite"></div></div>
+<dialog id="visor"><button class="suave" id="cerrarVisor">Cerrar</button><img alt=""></dialog>
+<dialog id="lector" aria-labelledby="tituloLector"></dialog>
+<dialog id="fichaCaso" aria-labelledby="tituloCaso"></dialog>
+<dialog id="editor" aria-labelledby="tituloEditor"></dialog>
+<dialog id="fichaPerfil" aria-labelledby="tituloPerfil"></dialog>
+</body>
+</html>

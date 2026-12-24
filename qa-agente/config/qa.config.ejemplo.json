@@ -1,0 +1,57 @@
+{
+  "proyecto": "Mi portal web",
+  "proyectoJira": "PROJ",
+  "ambiente": "QA",
+  "autonomo": true,
+  "portalUrl": "",
+  "hostsPermitidos": [],
+  "baseDatos": {
+    "conexiones": {
+      "oracle": {
+        "motor": "oracle",
+        "servidoresPermitidos": [],
+        "clienteOracle": ""
+      }
+    },
+    "maxFilas": 100,
+    "timeoutSegundos": 30,
+    "columnasSensibles": [
+      "cedula",
+      "documento",
+      "identificacion",
+      "pasaporte",
+      "telefono",
+      "celular",
+      "correo",
+      "email",
+      "direccion",
+      "tarjeta",
+      "cvv",
+      "pin",
+      "clave",
+      "password",
+      "nombre",
+      "apellido",
+      "cuenta"
+    ]
+  },
+  "testrail": {
+    "modo": "navegador",
+    "url": "",
+    "proyecto": "",
+    "projectId": null,
+    "suiteId": null
+  },
+  "plantillas": {
+    "casos": "",
+    "evidencias": "",
+    "informe": ""
+  },
+  "jira": {
+    "url": "",
+    "estadosQA": [
+      "Listo para QA",
+      "En pruebas"
+    ]
+  }
+}

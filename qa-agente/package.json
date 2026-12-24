@@ -1,0 +1,29 @@
+{
+  "name": "qa-agente",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "app": "node web/servidor.mjs",
+    "entrar": "node scripts/entrar.mjs",
+    "casos": "node scripts/casos.mjs",
+    "ejecucion": "node scripts/ejecucion.mjs",
+    "db": "node scripts/db.mjs",
+    "testrail": "node scripts/testrail.mjs",
+    "documento": "node scripts/documento.mjs",
+    "web": "playwright test",
+    "api": "node scripts/api.mjs"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.88",
+    "@playwright/test": "^1.66.1",
+    "docx-templates": "^4.15.1",
+    "mssql": "^12.8.9",
+    "oracledb": "^26.1.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358"
+  }
+}
